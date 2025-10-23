@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zylo - Panel de Inventario</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <div id="particles-js"></div> <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="logo-area">
+                <h1>Zylo</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <a href="dashboard.html" class="nav-item active">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="inventory.html" class="nav-item">
+                        <i class="fas fa-cubes"></i>
+                        <span>Inventario</span>
+                    </a>
+                    <a href="transactions.html" class="nav-item">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transacciones</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Reportes</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>Usuarios</span>
+                    </a>
+                </ul>
+            </nav>
+            <div class="settings-area">
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Configuración</span>
+                </a>
+                <a href="index.html" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h2>Panel de Control General</h2>
+                <div class="user-profile">
+                    <span class="username">Usuario Zylo</span>
+                    <i class="fas fa-user-circle profile-icon"></i>
+                </div>
+            </header>
+
+            <section class="dashboard-widgets">
+                <div class="widget total-items">
+                    <h3>Total de Productos</h3>
+                    <p class="data-number">1,245</p>
+                </div>
+                <div class="widget low-stock">
+                    <h3>Stock Bajo</h3>
+                    <p class="data-number">12</p>
+                </div>
+                <div class="widget transactions">
+                    <h3>Transacciones Hoy</h3>
+                    <p class="data-number">87</p>
+                </div>
+            </section>
+            
+            <section class="inventory-table">
+                <h3>Inventario Reciente</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre del Producto</th>
+                            <th>Stock</th>
+                            <th>Categoría</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td data-label="ID">#1001</td><td data-label="Producto">Laptop Modelo Z</td><td data-label="Stock">95</td><td data-label="Categoría">Electrónica</td><td><span class="status-ok" data-label="Estado">En Stock</span></td></tr>
+                        <tr><td data-label="ID">#1002</td><td data-label="Producto">Cable Tipo C (3m)</td><td data-label="Stock">5</td><td data-label="Categoría">Accesorios</td><td><span class="status-low" data-label="Estado">Bajo</span></td></tr>
+                        <tr><td data-label="ID">#1003</td><td data-label="Producto">Webcam HD</td><td data-label="Stock">0</td><td data-label="Categoría">Electrónica</td><td><span class="status-out" data-label="Estado">Agotado</span></td></tr>
+                        <tr><td data-label="ID">#1004</td><td data-label="Producto">Mouse Ergonómico</td><td data-label="Stock">15</td><td data-label="Categoría">Periféricos</td><td><span class="status-low" data-label="Estado">Bajo</span></td></tr>
+                        <tr><td data-label="ID">#1005</td><td data-label="Producto">Teclado Mecánico</td><td data-label="Stock">45</td><td data-label="Categoría">Periféricos</td><td><span class="status-ok" data-label="Estado">En Stock</span></td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="particles-config.js"></script> 
+</body>
+</html>

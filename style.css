@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;600;700;800&display=swap');
+
+:root {
+    --dark-bg: #111827; /* Fondo principal */
+    --panel-bg: rgba(31, 41, 55, 0.4); /* Panel semi-transparente para Glassmorphism */
+    --text-color: #e0e7ff; 
+    --accent-color: #3b82f6; /* Azul moderno */
+    --google-blue: #4285F4; 
+    --shadow-deep: rgba(0, 0, 0, 0.8);
+    --shadow-glow: rgba(59, 130, 246, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative; /* Para el posicionamiento de partículas */
+}
+
+/* --- Fondo de Partículas --- */
+#particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: var(--dark-bg);
+    z-index: -1; 
+}
+
+.container {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    height: 600px;
+    
+    /* Efecto Glassmorphism en el contenedor principal */
+    background: var(--panel-bg);
+    backdrop-filter: blur(15px); 
+    border: 1px solid var(--glass-border);
+    
+    border-radius: 20px; /* Borde más grande */
+    box-shadow: 0 20px 60px var(--shadow-deep), 0 0 20px var(--shadow-glow);
+    overflow: hidden;
+    animation: fadeInScale 1s ease-out forwards;
+    position: relative;
+    z-index: 1; /* Asegura que el contenido esté sobre las partículas */
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.left-panel {
+    flex: 1;
+    /* Usamos un fondo sutil del color de acento */
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(31, 41, 55, 0.5));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    padding: 40px;
+    text-align: center;
+    border-right: 1px solid var(--glass-border); /* Separador de panel */
+}
+
+.welcome-content h1 {
+    font-size: 3.8em;
+    margin-bottom: 15px;
+    font-weight: 800;
+    color: var(--accent-color); 
+    text-shadow: 0 0 15px var(--shadow-glow);
+}
+
+.welcome-content p {
+    font-size: 1.2em;
+    font-weight: 300;
+}
+
+.right-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Fondo transparente, hereda el glassmorphism del contenedor */
+    background-color: transparent; 
+    padding: 40px;
+}
+
+.login-box {
+    text-align: center;
+    color: var(--text-color);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 350px;
+    width: 100%;
+    animation: slideInRight 0.8s ease-out forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.login-box h2 {
+    font-size: 2.5em;
+    margin-bottom: 50px;
+    font-weight: 700;
+    color: var(--text-color); 
+}
+
+.google-signin-btn {
+    background-color: var(--google-blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); 
+    font-weight: 600;
+}
+
+.google-signin-btn:hover {
+    background-color: #357ae8;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+}
+
+.google-logo {
+    width: 24px;
+    height: 24px;
+    background-color: white;
+    padding: 2px;
+    border-radius: 50%;
+}
+
+.disclaimer {
+    margin-top: 30px;
+    font-size: 0.9em;
+    color: #a0a0a0;
+    font-weight: 300;
+}
+
+/* Media Queries (Ajustados para el nuevo diseño) */
+@media (max-width: 992px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+        backdrop-filter: none;
+    }
+    .left-panel {
+        display: none; /* Oculta el panel grande en móviles */
+    }
+    .right-panel {
+        background: var(--panel-bg);
+        backdrop-filter: blur(10px);
+        min-height: 100vh;
+    }
+    .login-box {
+        max-width: 90%;
+        padding: 40px 20px;
+    }
+}

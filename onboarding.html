@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conoce Zylo</title>
+    <link rel="stylesheet" href="onboarding.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div id="particles-js"></div> 
+
+    <div class="onboarding-container">
+        <header>
+            <h1 class="logo">Zylo</h1>
+        </header>
+
+        <div class="slider-wrapper">
+            <div class="slides-container">
+                <div class="slide active-slide" data-index="0">
+                    <div class="slide-content">
+                        <h2>1. ¿Qué es Zylo?</h2>
+                        <p>Zylo es la próxima generación en sistemas de inventario en la nube. Diseñado con una arquitectura moderna y enfocado en la velocidad y la precisión, transformamos la gestión de activos y existencias de una tarea tediosa a un proceso automatizado e intuitivo.</p>
+                        <p class="tagline">La solución *Next-Gen* para tu Stock.</p>
+                    </div>
+                </div>
+
+                <div class="slide" data-index="1">
+                    <div class="slide-content">
+                        <h2>2. ¿Por qué creamos Zylo?</h2>
+                        <p>Nuestro propósito es eliminar el "inventario ciego". Creamos Zylo para darte visibilidad en tiempo real de cada activo, sin importar dónde se encuentre. Se acabó el depender de hojas de cálculo desactualizadas y de los errores manuales.</p>
+                        <p class="tagline">Hecho para la eficiencia, impulsado por el dato.</p>
+                    </div>
+                </div>
+
+                <div class="slide" data-index="2">
+                    <div class="slide-content">
+                        <h2>3. El Cambio que Trae Zylo</h2>
+                        <p>Zylo redefine la integración web. Utilizando APIs ultrarrápidas y tecnología *cloud-native*, permitimos que tu inventario se sincronice instantáneamente con tu e-commerce, POS y sistemas internos, garantizando que el stock en línea sea siempre el stock real.</p>
+                        <p class="tagline">Sincronización total y cero latencia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-panel">
+            <button id="prevBtn" class="control-btn" disabled>
+                <i class="fas fa-chevron-left"></i> Anterior
+            </button>
+            <div id="dots" class="dots-container">
+                </div>
+            <button id="nextBtn" class="control-btn">
+                Siguiente <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+    <script src="onboarding.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="particles-config.js"></script> </body>
+</html>

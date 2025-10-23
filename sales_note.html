@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zylo - Nueva Nota de Venta</title>
+    <!-- Asume que dashboard.css contiene las variables CSS base y estilos generales -->
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="sales_note.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <div id="particles-js"></div> 
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="logo-area">
+                <h1>Zylo</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <a href="dashboard.html" class="nav-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="inventory.html" class="nav-item">
+                        <i class="fas fa-cubes"></i>
+                        <span>Inventario</span>
+                    </a>
+                    <a href="transactions.html" class="nav-item">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transacciones</span>
+                    </a>
+                    <a href="#" class="nav-item active">
+                        <i class="fas fa-file-invoice"></i>
+                        <span>Nota de Venta</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Reportes</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>Usuarios</span>
+                    </a>
+                </ul>
+            </nav>
+            <div class="settings-area">
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Configuración</span>
+                </a>
+                <a href="index.html" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content sale-main">
+            <header class="topbar">
+                <h2>Crear Nota de Venta (Salida de Stock)</h2>
+                <button class="action-btn primary-btn"><i class="fas fa-save"></i> Guardar Venta</button>
+            </header>
+            
+            <section class="sale-form-container">
+                
+                <!-- Detalles del Cliente -->
+                <div class="sale-card">
+                    <div class="invoice-header">
+                        <h3>Detalles del Cliente y Venta</h3>
+                        <p class="invoice-number">NOTA # <span id="invoiceNum">TRX-0000X</span></p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="clientName">Nombre del Cliente</label>
+                            <input type="text" id="clientName" placeholder="Cliente de la Venta" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientRUC">RUC/Cédula (Opcional)</label>
+                            <input type="text" id="clientRUC" placeholder="Identificación">
+                        </div>
+                        <div class="form-group">
+                            <label for="saleDate">Fecha de Venta</label>
+                            <input type="date" id="saleDate" value="2025-10-22">
+                        </div>
+                        <div class="form-group">
+                            <label for="paymentMethod">Método de Pago</label>
+                            <select id="paymentMethod">
+                                <option>Efectivo</option>
+                                <option>Tarjeta de Crédito</option>
+                                <option>Transferencia</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalle de Productos -->
+                <div class="sale-card product-detail-card">
+                    <h3>Productos de la Venta</h3>
+                    
+                    <!-- INICIO: BLOQUE DEL BUSCADOR INTERACTIVO -->
+                    <!-- NOTA: Usamos product-search-area para la posición relativa -->
+                    <div class="product-search-area">
+                        <label for="productSearch" style="display: none;">Buscar Producto:</label> 
+                        <input type="text" id="productSearch" placeholder="Buscar producto por nombre o ID..." autocomplete="off">
+                        <div id="searchResults" class="search-results-dropdown">
+                            <!-- Resultados aparecerán aquí -->
+                        </div>
+                    </div>
+                    <!-- FIN: BLOQUE DEL BUSCADOR INTERACTIVO -->
+
+                    <table class="detail-table">
+                        <thead>
+                            <tr>
+                                <th>CANT.</th>
+                                <th>DESCRIPCIÓN</th>
+                                <th>PRECIO UNIT.</th>
+                                <th>SUBTOTAL</th>
+                                <th>ACCIÓN</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productDetails">
+                            </tbody>
+                    </table>
+
+                    <div class="sale-summary">
+                        <div class="summary-line">
+                            <span>Subtotal:</span>
+                            <span id="subtotalValue">$0.00</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Impuestos (IVA 12%):</span>
+                            <span id="taxValue">$0.00</span>
+                        </div>
+                        <div class="summary-line total">
+                            <span>Total a Pagar:</span>
+                            <span id="totalValue">$0.00</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="particles-config.js"></script>
+    <script src="sales_note_backend.js"></script> 
+</body>
+</html>

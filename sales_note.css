@@ -1,0 +1,244 @@
+/* sales_note.css */
+
+/* Variables sugeridas para Glassmorphism si no están en dashboard.css */
+:root {
+    /* Asumiendo un tema oscuro */
+    --card-bg: rgba(31, 41, 55, 0.6); /* Color de fondo de la tarjeta con transparencia */
+    --glass-border: rgba(107, 114, 128, 0.5); /* Borde claro y semitransparente */
+    --accent-color: #60a5fa; /* Azul claro para acentos/totales */
+    --text-color: #f3f4f6;
+    --shadow-deep: rgba(0, 0, 0, 0.6);
+    --radius: 12px;
+}
+
+.sale-main {
+    max-width: 1400px; 
+    margin: 0 auto;
+}
+
+.topbar .primary-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sale-form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.sale-card {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(8px); 
+    padding: 30px;
+    border-radius: var(--radius);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 30px var(--shadow-deep);
+}
+
+.sale-card h3 {
+    font-size: 1.4em;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 10px;
+}
+
+/* Encabezado del documento de venta */
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 10px;
+}
+
+.invoice-header h3 {
+    border-bottom: none;
+    margin: 0;
+}
+
+.invoice-number {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+
+/* Diseño de cuadrícula para los campos de cliente */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* ESTILOS ADAPTADOS PARA EL BUSCADOR INTERACTIVO */
+.product-search-area {
+    position: relative; /* CRÍTICO para el dropdown */
+    margin-bottom: 20px;
+    padding-bottom: 10px; /* Espacio para el borde inferior si es necesario */
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.product-search-area #productSearch { /* Adaptado de .search-input */
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: 1px solid #4a5568;
+    background-color: #1f2937;
+    color: var(--text-color);
+    font-size: 1em;
+    outline: none;
+}
+
+/* Dropdown de Resultados */
+.search-results-dropdown {
+    position: absolute;
+    z-index: 1000; 
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: #2d3748; /* Fondo ligeramente diferente para destacar */
+    border: 1px solid var(--glass-border);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 10px var(--shadow-deep);
+    display: none; /* CRÍTICO: Oculto por defecto, JS lo muestra */
+}
+
+.search-result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(107, 114, 128, 0.2);
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background-color: rgba(96, 165, 250, 0.2); /* Fondo de acento con transparencia */
+}
+
+.search-result-item span:first-child {
+    font-weight: bold;
+}
+
+.search-result-item span:last-child {
+    color: var(--accent-color); 
+}
+
+/* Tabla de Detalle de Productos */
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.detail-table th, .detail-table td {
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.detail-table th:nth-child(1), 
+.detail-table td:nth-child(1) { width: 10%; text-align: center; } /* Cantidad */
+.detail-table th:nth-child(2), 
+.detail-table td:nth-child(2) { width: 45%; } /* Descripción */
+.detail-table th:nth-child(3), 
+.detail-table td:nth-child(3) { width: 15%; text-align: right; } /* Precio */
+.detail-table th:nth-child(4), 
+.detail-table td:nth-child(4) { width: 15%; text-align: right; font-weight: 600; } /* Subtotal */
+.detail-table th:nth-child(5), 
+.detail-table td:nth-child(5) { width: 15%; text-align: center; } /* Acción */
+
+
+.detail-table td {
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.qty-input {
+    width: 60px;
+    text-align: center;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #4a5568;
+    background-color: #1f2937;
+    color: var(--text-color);
+}
+
+.delete-item-btn {
+    color: #ef4444;
+}
+
+/* Resumen de Totales */
+.sale-summary {
+    max-width: 350px;
+    margin-left: auto;
+    padding-top: 20px;
+    border-top: 2px solid var(--glass-border);
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.summary-line span:last-child {
+    font-weight: 600;
+}
+
+.summary-line.total {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: var(--accent-color);
+    padding-top: 10px;
+    border-top: 1px dashed var(--glass-border);
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .topbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .sale-main {
+        padding: 15px;
+    }
+    .add-product-row {
+        flex-direction: column;
+    }
+    .sale-summary {
+        max-width: 100%;
+    }
+}
+
+/* Ocultamos labels en tablas pequeñas para mantener el formato de Glassmorphism */
+@media (max-width: 600px) {
+    .detail-table td:before { 
+        content: attr(data-label); 
+        position: absolute; 
+        left: 0; 
+        width: 45%; 
+        padding-left: 10px; 
+        font-weight: 600; 
+        color: #94a3b8; 
+        text-align: left; 
+    }
+    .detail-table td { 
+        text-align: right; 
+        display: block; /* Asegura que la celda ocupa su propia fila virtual */
+        padding-left: 50%; /* Espacio para el label flotante */
+        position: relative;
+    }
+    .detail-table th {
+        display: none;
+    }
+}

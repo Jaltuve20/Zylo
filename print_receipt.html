@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imprimir Boleta</title>
+    <link rel="stylesheet" href="receipt.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="receipt-container" id="printableReceipt">
+        
+        <div class="company-header">
+            <h1 class="company-name">ZYLO INVENTORY</h1>
+            <p>EMPRESA DEMO S.A.C.</p>
+            <p>RUC: 20512345678</p>
+            <p>CALLE INVENTARIO #101</p>
+            <p>Telf: 999 888 777</p>
+            <p>Web: www.zylo-demo.com</p>
+        </div>
+        
+        <hr class="separator">
+        
+        <h2 class="document-title">BOLETA DE VENTA ELECTRÓNICA</h2>
+        <p class="document-number" id="receipt-id">TRX - 0000X</p> 
+        
+        <hr class="separator">
+        
+        <div class="sale-details">
+            <p><strong>CLIENTE:</strong> <span id="receipt-client">DAVID RODRIGUEZ (ESTÁTICO)</span></p>
+            <p><strong>DNI:</strong> <span id="receipt-ruc">87654321</span></p>
+            <p><strong>FECHA:</strong> <span id="receipt-date">22/10/2025</span> <strong>HORA:</strong> <span id="receipt-time">14:11 PM</span></p>
+        </div>
+
+        <hr class="separator">
+
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th class="qty">CANT</th>
+                    <th class="desc">DESCRIPCION</th>
+                    <th class="price">PRECIO</th>
+                    <th class="total">TOTAL</th>
+                </tr>
+            </thead>
+            <tbody id="receipt-items-body"> 
+            </tbody>
+        </table>
+
+        <hr class="separator">
+
+        <div class="summary-totals">
+            <div class="summary-line">
+                <span>SUBTOTAL (S/)</span>
+                <span class="value" id="receipt-subtotal">0.00</span> 
+            </div>
+            <div class="summary-line">
+                <span>I.G.V 12% (S/)</span>
+                <span class="value" id="receipt-igv">0.00</span>
+            </div>
+            <div class="summary-line total-final">
+                <span>TOTAL (S/)</span>
+                <span class="value" id="receipt-total-final">0.00</span>
+            </div>
+        </div>
+
+        <hr class="separator">
+        
+        <p class="legend-son" id="receipt-legend">SON: CERO SOLES</p>
+        <p class="legend-cond">FORMA DE PAGO: EFECTIVO</p>
+        <p class="legend-cond">COND. VENTA: CONTADO</p>
+
+        <hr class="separator">
+
+        <div class="footer-area">
+            <p class="qr-label">Observaciones: ¡Gracias por preferir Zylo!</p>
+            <div class="qr-code">
+                <i class="fas fa-qrcode" style="font-size: 50px;"></i> 
+            </div>
+            <p class="legal-text">
+                Representación Impresa de la BOLETA DE VENTA ELECTRÓNICA
+                Autorizado mediante Resolución SUNAT.
+            </p>
+        </div>
+
+    </div>
+
+    <script src="receipt_loader.js"></script> 
+</body>
+</html>

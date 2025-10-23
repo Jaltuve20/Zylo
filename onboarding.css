@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --dark-bg: #111827; /* Fondo más oscuro */
+    --dark-panel: rgba(31, 41, 55, 0.116); /* Panel semitransparente oscuro */
+    --text-color: #f3f4f6;
+    --accent-color: #3b82f6; /* Azul moderno como acento (más tecnológico) */
+    --transition-speed: 0.6s;
+    --border-radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-color);
+    overflow: hidden; /* Muy importante para evitar scroll con las partículas */
+    position: relative; /* Para que los elementos posicionados absolutos dentro de body se posicionen correctamente */
+}
+
+/* Estilos para el contenedor de partículas */
+#particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: var(--dark-bg); /* Asegura que el fondo base de las partículas sea este */
+    background-image: url(''); /* Puedes añadir una imagen de fondo si quieres */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 50% 50%;
+    z-index: -1; /* Envía las partículas detrás del contenido principal */
+}
+
+
+.onboarding-container {
+    width: 90%;
+    max-width: 1000px;
+    height: auto; /* Permite que el contenido determine la altura */
+    min-height: 550px;
+    background: var(--dark-panel);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInPop 1s ease-out forwards;
+    position: relative; /* Para que el z-index funcione correctamente contra particles-js */
+    z-index: 1; /* Asegura que el contenido esté por encima de las partículas */
+}
+
+/* Animación de pop (elegante y sutil) */
+@keyframes fadeInPop {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header/Logo */
+header {
+    margin-bottom: 40px;
+    padding-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2.8em;
+    font-weight: 700;
+    color: var(--accent-color);
+    letter-spacing: 2px;
+}
+
+/* Carrusel/Slides */
+.slider-wrapper {
+    flex-grow: 1;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.slides-container {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform var(--transition-speed) cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.slide {
+    width: 33.33%;
+    flex-shrink: 0;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide-content {
+    max-width: 700px;
+    text-align: center;
+}
+
+.slide-content h2 {
+    font-size: 3em;
+    color: var(--accent-color);
+    margin-bottom: 25px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+.slide-content p {
+    font-size: 1.2em;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+.tagline {
+    font-style: italic;
+    color: #9ca3af;
+    margin-top: 30px;
+    font-size: 1em;
+}
+
+/* Controles (Botones y Puntos) */
+.controls-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.control-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+}
+
+.control-btn:hover:not(:disabled) {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.6);
+}
+
+.control-btn:disabled {
+    background-color: #374151;
+    cursor: not-allowed;
+    color: #6b7280;
+    transform: none;
+    box-shadow: none;
+}
+
+.dots-container {
+    display: flex;
+    gap: 12px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background-color: #374151;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    width: 30px;
+    border-radius: 5px;
+    background-color: var(--accent-color);
+    transform: scale(1);
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .onboarding-container {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        padding: 20px;
+        box-shadow: none;
+    }
+    .slide-content h2 {
+        font-size: 2.2em;
+    }
+    .slide-content p {
+        font-size: 1em;
+    }
+    .control-btn {
+        padding: 10px 15px;
+        font-size: 0.9em;
+    }
+    .controls-panel {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+    #prevBtn { order: 1; }
+    .dots-container { order: 3; width: 100%; justify-content: center; }
+    #nextBtn { order: 2; }
+}

@@ -1,0 +1,158 @@
+/*==================================================
+  BASE DE ESTILOS PARA TRANSACTIONS.HTML (MODERNO)
+====================================================*/
+
+/* Asegúrate de importar estilos base del dashboard aquí */
+@import url('dashboard.css'); 
+
+/* --- Estilos Generales y Tarjeta --- */
+.main-content {
+    padding: 30px;
+}
+
+.inventory-table-container {
+    padding: 0 30px;
+}
+
+.inventory-card {
+    background: #2b2b2b44; /* Fondo oscuro moderno */
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    margin-top: 20px;
+    color: #e0e0e0; /* Color de texto claro */
+}
+
+/* --- Estilos de Controles de Filtro (Oscuro Moderno) --- */
+.filter-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #444; /* Separador sutil */
+}
+
+.filter-controls input[type="date"],
+.filter-controls select,
+.filter-controls input[type="text"] {
+    padding: 10px 15px; 
+    border: 1px solid #555; /* Borde oscuro */
+    border-radius: 6px; 
+    font-size: 14px;
+    color: #f0f0f0; 
+    background-color: #383838; /* Fondo de campo oscuro */
+    transition: all 0.3s ease; /* Transición suave */
+    flex-grow: 1; 
+    max-width: 250px; 
+}
+
+.filter-controls input:focus,
+.filter-controls select:focus {
+    border-color: #00bcd4; /* Color de acento moderno (Cyan) */
+    background-color: #333;
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.3); 
+    outline: none;
+}
+
+/* --- Estilos de la Tabla --- */
+.inventory-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.inventory-table thead th {
+    background-color: #1f1f1f; /* Negro profundo para el encabezado */
+    color: #00bcd4; /* Color de acento para texto */
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    border-bottom: 2px solid #00bcd4;
+}
+
+.inventory-table tbody tr {
+    transition: background-color 0.4s ease; /* Animación de hover suave */
+}
+
+.inventory-table tbody tr:hover {
+    background-color: #3a3a3a; /* Cambio de color al pasar el mouse */
+}
+
+.inventory-table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #444; /* Borde de celda sutil */
+    font-size: 14px;
+    color: #e0e0e0;
+}
+
+/* --- Animación de Carga (JavaScript Inyecta esta clase) --- */
+.fade-in-row {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-out forwards; /* Aplicar animación */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Estilos de las Etiquetas de Estado (Modernos) --- */
+.status-out, 
+.status-ok, 
+.status-low {
+    padding: 6px 12px;
+    border-radius: 4px; /* Bordes menos redondeados para un look moderno */
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f1f1f; 
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+.status-out { /* VENTA (Salida) */
+    background-color: #ff5252; /* Rojo vibrante */
+}
+
+.status-ok { /* ENTRADA (Compra) */
+    background-color: #00e676; /* Verde vibrante */
+}
+
+.status-low { /* OTROS */
+    background-color: #ffc107; 
+    color: #1f1f1f;
+}
+
+/* --- Responsive y Botones --- */
+.detail-btn {
+    background: none;
+    border: none;
+    color: #00bcd4;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+    transition: color 0.2s;
+}
+
+.detail-btn:hover {
+    color: #4dd0e1;
+}
+
+/* Media Queries (Mantener la Responsividad) */
+@media screen and (max-width: 768px) {
+    /* ... (Mismo código responsive que antes para ocultar thead y usar data-label) ... */
+    .inventory-card { padding: 15px; }
+    .filter-controls { flex-direction: column; align-items: stretch; gap: 10px; }
+    .inventory-table table, .inventory-table thead, .inventory-table tbody, .inventory-table th, .inventory-table td, .inventory-table tr { display: block; }
+    .inventory-table thead tr { position: absolute; top: -9999px; left: -9999px; }
+    .inventory-table tbody tr { border: 1px solid #444; margin-bottom: 15px; border-radius: 8px; padding: 10px; }
+    .inventory-table td { border: none; position: relative; padding-left: 50%; text-align: right; }
+    .inventory-table td:before { content: attr(data-label); position: absolute; left: 10px; width: 45%; padding-right: 10px; white-space: nowrap; text-align: left; font-weight: bold; color: #888; }
+}
